@@ -45,9 +45,18 @@ function App() {
       {isSubmitting && <p role="status">Uploading contracts...</p>}
 
       {comparisonResult && (
-        <p role="status">
-          Comparison upload accepted. Run ID: {comparisonResult.run_id}
-        </p>
+        <section role="status">
+          <h2>Comparison upload accepted</h2>
+          <p>Run ID: {comparisonResult.run_id}</p>
+          <p>
+            Original:{comparisonResult.original.filename},{" "}
+            {comparisonResult.original.size} bytes
+          </p>
+          <p>
+            Revised: {comparisonResult.revised.filename}, {" "}
+            {comparisonResult.revised.size} bytes
+          </p>
+        </section>
       )}
 
       {errorMessage && <p role="alert">{errorMessage}</p>}

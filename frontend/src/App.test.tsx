@@ -51,6 +51,10 @@ describe("App", () => {
       /comparison upload accepted/i,
     );
     expect(screen.getByText(/temporary-run-id/i)).toBeInTheDocument();
+    expect(screen.getByText(/original\.pdf/i)).toBeInTheDocument();
+    expect(screen.getByText(/22 bytes/i)).toBeInTheDocument();
+    expect(screen.getByText(/revised\.pdf/i)).toBeInTheDocument();
+    expect(screen.getByText(/21 bytes/i)).toBeInTheDocument();
   });
 
   it("shows an accessible error when comparison upload fails", async () => {
