@@ -4,13 +4,17 @@ import type { ContractSelection, FileErrors } from "../types/comparison";
 import { validateFile, isSameFile } from "../utils/fileValidation";
 
 type DualFileUploadProps = {
+  isCompareDisabled?: boolean;
   onCompare?: (files: {
     original: File;
     revised: File;
   }) => void;
 };
 
-function DualFileUpload({ onCompare }: DualFileUploadProps) {
+function DualFileUpload({
+  isCompareDisabled = false,
+  onCompare,
+}: DualFileUploadProps) {
   const [files, setFiles] = useState<ContractSelection>({
     original: null,
     revised: null,
@@ -126,7 +130,7 @@ function DualFileUpload({ onCompare }: DualFileUploadProps) {
 
       <button
         type="button"
-        disabled={!canCompare}
+        disabled={!canCompare || isCompareDisabled}
         onClick={handleCompare}
       >
         Compare contracts

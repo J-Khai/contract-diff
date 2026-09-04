@@ -4,7 +4,6 @@ import { submitComparison } from "./api/comparisons";
 import type { ComparisonUploadResponse } from "./api/comparisons";
 import DualFileUpload from "./components/DualFileUpload";
 
-
 function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [comparisonResult, setComparisonResult] =
@@ -38,7 +37,10 @@ function App() {
       <h1>Compare contracts</h1>
       <p>Upload the original and revised contracts.</p>
 
-      <DualFileUpload onCompare={handleCompare} />
+      <DualFileUpload
+        isCompareDisabled={isSubmitting}
+        onCompare={handleCompare}
+      />
 
       {isSubmitting && <p role="status">Uploading contracts...</p>}
 

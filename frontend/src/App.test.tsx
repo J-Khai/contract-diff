@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
@@ -76,6 +76,38 @@ describe("App", () => {
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Original contract must be a PDF or DOCX file.",
+    );
+  });
+
+  it("disables the compare button while the upload is submitting", async () => {
+    const user = userEvent.setup();
+    const original = new File(["Original contract text"], "original.pdf", {
+      type: "application/pdf",
+      lastModified: 1000,
+    });
+    const revised = new File(["Revised contract text"], "revised.pdf", {
+      type: "application/pdf",
+      lastModified: 2000,
+    });
+
+    submitComparisonMock.mockReturnValue(new Promise(() => {}));
+
+    render(<App />);
+
+    await user.upload(screen.getByLabelText(/original contract/i), original);
+    await user.upload(screen.getByLabelText(/revised contract/i), revised);
+
+    const compareButton = screen.getByRole("button", {
+      name: /compare contracts/i,
+    });
+
+    await user.click(compareButton);
+
+    await waitFor(() => {
+      expect(compareButton).toBeDisabled();
+    });
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /uploading contracts/i,
     );
   });
 });
